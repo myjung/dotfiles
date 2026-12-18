@@ -63,7 +63,7 @@ chezmoi init --apply git@github.com:myjung/dotfiles.git
 ├── Documents/PowerShell/
 │   └── Microsoft.PowerShell_profile.ps1  → pwsh 프로필              (Windows 전용)
 ├── AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/
-│   └── settings.json              → Windows Terminal 설정            (Windows 전용)
+│   └── settings.json.tmpl         → Windows Terminal 설정            (Windows 전용, 템플릿)
 └── setup/                         패키지 설치 스크립트 (chezmoi 무시)
     ├── install.sh                 Ubuntu/Fedora 공통 설치
     ├── install.ps1                Windows 설치 (scoop/winget + 시스템 설정)
@@ -161,7 +161,9 @@ Docker, Wine, Claude Code는 별도 — [setup/README.md](./setup/README.md) 참
 | sshd | 기본 셸 `scoop\shims\pwsh.exe`. 관리자 계정은 `C:\ProgramData\ssh\administrators_authorized_keys`를 읽음 |
 | Visual Studio 2026 | UE 5.8 `Windows_SDK.json`의 권장 구성 요소. MSVC 14.50 LTSC 구성 요소는 UE가 차단한 빌드(14.50.35717)라 넣지 않음 |
 
-Windows Terminal은 설정 화면에서 바꾸면 `settings.json`을 직접 고쳐요. 바꾼 뒤에는 `chezmoi re-add`로 소스에 반영해요.
+Windows Terminal은 설정 화면에서 바꾸면 `settings.json`을 직접 고쳐요. 소스는 홈 경로(`{{ .chezmoi.homeDir }}`)를 쓰는 템플릿(`settings.json.tmpl`)이라 `chezmoi re-add`로는 반영되지 않아요. `chezmoi diff`로 바뀐 부분을 보고 `chezmoi edit`으로 템플릿에 옮겨요.
+
+회사 PC처럼 개인 git 계정을 쓰지 않을 머신은 init 때 `work`를 `true`로 답해요. `.gitconfig`가 적용 대상에서 빠져요.
 
 ### knowledge-vault 연동
 

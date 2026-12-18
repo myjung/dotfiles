@@ -29,6 +29,7 @@ Rey의 개인 dotfiles. chezmoi로 관리하며 Ubuntu(desktop), Fedora(laptop),
   name  = "rey"
   email = "jmy1330@gmail.com"
   role  = "desktop"   # Ubuntu: "desktop" / Fedora: "laptop"
+  work  = false       # 회사 PC면 true → .gitconfig 제외
 ```
 
 OS 분기 예시:
@@ -44,7 +45,7 @@ OS 분기 예시:
 
 ## Windows / Linux 분리
 - 어느 OS에 어떤 파일을 적용할지는 `.chezmoiignore`(템플릿)에서 `.chezmoi.os`로 나눈다. 새 파일을 추가하면 한쪽 OS 전용인지 꼭 확인하고 반대쪽 ignore 목록에 넣는다.
-- Windows 전용: `dot_gitconfig`, `Documents/PowerShell/...`(pwsh 프로필), `AppData/.../WindowsTerminal.../settings.json`
+- Windows 전용: `dot_gitconfig`, `Documents/PowerShell/...`(pwsh 프로필), `AppData/.../WindowsTerminal.../settings.json.tmpl`(홈 경로는 `.chezmoi.homeDir`로, 하드코딩 금지)
 - Linux 전용: `dot_zshrc.tmpl`, `dot_config/shell`, `dot_config/fontconfig`, vault 심볼릭 링크와 skill
 - 공통: `dot_config/starship.toml`
 - Windows 설정에 scoop의 `apps\<앱>\current` 경로를 쓰지 않는다 (`no_junction` 사용 중, SSH 세션에서 링크 폴더 접근 불가). `scoop\shims\<명령>.exe`나 persist 경로를 쓴다.

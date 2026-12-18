@@ -27,6 +27,11 @@ AppData
 AppData/**
 {{ end -}}
 
+# 회사 PC는 개인 git 계정(.gitconfig)을 쓰지 않음
+{{ if .work -}}
+.gitconfig
+{{ end -}}
+
 # niri 메인 설정은 Linux 데스크톱 전용 (HDMI 더미 출력·DMS include 포함). custom.kdl은 공통.
 {{ if ne .role "desktop" -}}
 .config/niri/config.kdl

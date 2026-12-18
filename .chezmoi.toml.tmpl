@@ -1,11 +1,13 @@
 {{- $name  := promptStringOnce . "name"  "Name"  "rey" -}}
 {{- $email := promptStringOnce . "email" "Email" "jmy1330@gmail.com" -}}
 {{- $role  := promptChoiceOnce . "role"  "Role"  (list "desktop" "laptop") -}}
+{{- $work  := promptBoolOnce   . "work"  "Work PC (회사 PC: .gitconfig 제외)" false -}}
 
 [data]
     name  = {{ $name  | quote }}
     email = {{ $email | quote }}
     role  = {{ $role  | quote }}
+    work  = {{ $work }}
 
 [git]
     autoCommit = false
