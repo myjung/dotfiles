@@ -77,7 +77,9 @@
                 "hidden": false,
                 "name": "Azure Cloud Shell",
                 "source": "Windows.Terminal.Azure"
-            },
+            }
+{{- /* 설치된 것만 프로필로 넣음. WT는 한 번 만든 동적 프로필이 파일에서 지워지면 다시 만들지 않음 */}}
+{{- if stat "C:/Program Files/Microsoft Visual Studio/18" }},
             {
                 "guid": "{86637b99-9149-59ab-b985-0d5c61e12806}",
                 "hidden": false,
@@ -90,6 +92,33 @@
                 "name": "Developer PowerShell for VS 18",
                 "source": "Windows.Terminal.VisualStudio"
             }
+{{- end }}
+{{- /* Git Bash: Git for Windows 설치판은 WT fragment로 프로필을 만들고, scoop git은 fragment가 없어 직접 정의 */}}
+{{- if stat "C:/Program Files/Git/bin/bash.exe" }},
+            {
+                "guid": "{2ece5bfe-50ed-5f3a-ab87-5cd4baafed2b}",
+                "hidden": false,
+                "name": "Git Bash",
+                "source": "Git"
+            }
+{{- else if stat (joinPath .chezmoi.homeDir "scoop/shims/bash.exe") }},
+            {
+                "commandline": "{{ $home }}\\scoop\\shims\\bash.exe -i -l",
+                "guid": "{9f3c6a2e-5b1d-4c8e-a7f0-3d2b1e4c6a58}",
+                "hidden": false,
+                "name": "Git Bash",
+                "startingDirectory": "%USERPROFILE%"
+            }
+{{- end }}
+{{- /* WSL Ubuntu-24.04: 배포판 이름으로는 확인할 수 없어 디스크 이미지 존재 여부로 판단 */}}
+{{- if or (glob (joinPath .chezmoi.homeDir "AppData/Local/wsl/*/ext4.vhdx")) (glob (joinPath .chezmoi.homeDir "AppData/Local/Packages/CanonicalGroupLimited.Ubuntu24.04LTS_*")) }},
+            {
+                "guid": "{0ea0ccde-d07f-5053-8204-472ec3d4fef1}",
+                "hidden": false,
+                "name": "Ubuntu-24.04",
+                "source": "Microsoft.WSL"
+            }
+{{- end }}
         ]
     },
     "schemes": 
